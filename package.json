@@ -3,13 +3,17 @@
   "version": "1.0.0",
   "main": "index.ts",
   "dependencies": {
+    "@react-navigation/bottom-tabs": "^7.17.1",
+    "@react-navigation/native": "^7.3.0",
     "@sentry/react-native": "~7.11.0",
     "expo": "~56.0.9",
     "expo-status-bar": "~56.0.4",
     "jest-expo": "~56.0.4",
     "posthog-react-native": "^4.46.22",
     "react": "19.2.3",
-    "react-native": "0.85.3"
+    "react-native": "0.85.3",
+    "react-native-safe-area-context": "~5.7.0",
+    "react-native-screens": "4.25.2"
   },
   "devDependencies": {
     "@react-native/jest-preset": "^0.85.3",

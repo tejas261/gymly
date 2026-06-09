@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Expo / RN
+.expo/
+dist/
+web-build/
+*.orig.*
+ios/Pods/
+ios/build/
+android/.gradle/
+android/app/build/
+android/build/
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# OS
+.DS_Store
+
+# Visual brainstorm companion working dir
+.superpowers/

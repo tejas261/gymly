@@ -9,6 +9,7 @@
     "@sentry/react-native": "~7.11.0",
     "@supabase/supabase-js": "^2.108.0",
     "expo": "~56.0.9",
+    "expo-dev-client": "~56.0.19",
     "expo-status-bar": "~56.0.4",
     "jest-expo": "~56.0.4",
     "posthog-react-native": "^4.46.22",

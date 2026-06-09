@@ -41,4 +41,17 @@ describe('sanitizeProps', () => {
     });
     expect(out).toEqual({ platform: 'ios', template: 't', gym_id: 'g' });
   });
+  it('blocks health/location terms including camelCase and abbreviations', () => {
+    const out = sanitizeProps({
+      latitude: 1,
+      longitude: 2,
+      heart_rate: 70,
+      weight: 80,
+      bmi: 22,
+      userLocation: 'x',
+      username: 'bob', // lookalike — kept
+      screen: 'home', // safe — kept
+    });
+    expect(out).toEqual({ username: 'bob', screen: 'home' });
+  });
 });

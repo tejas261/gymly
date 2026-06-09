@@ -21,10 +21,58 @@ export const ALLOWED_EVENTS = [
 
 export type AllowedEvent = (typeof ALLOWED_EVENTS)[number];
 
-// Separator-aware: blocks real sensitive keys (`total_steps`, `lat`, `email`,
-// `display_name`) without eating lookalikes (`platform`, `template`, `username`).
-const BLOCKED_PROP_KEY =
-  /(^|[^a-z])(steps?|calorie|kcal|health|lat|lng|lon|location|coord|address|dob|birth|email|phone|name)([^a-z]|$)/i;
+// Defense-in-depth privacy wall (spec §8): never let a health/location/PII-named
+// prop reach analytics. We tokenize the key (splitting camelCase and separators)
+// and block it if ANY token is sensitive — robust against `total_steps`,
+// `userLocation`, `latitude`, `heart_rate`, `bmi`, while allowing lookalikes like
+// `platform`/`template`/`username`. Exact-token matching avoids substring traps.
+const SENSITIVE_TOKENS = new Set([
+  'step',
+  'steps',
+  'calorie',
+  'calories',
+  'kcal',
+  'health',
+  'heart',
+  'heartrate',
+  'bpm',
+  'weight',
+  'bmi',
+  'bodyfat',
+  'lat',
+  'latitude',
+  'lng',
+  'lon',
+  'longitude',
+  'geo',
+  'gps',
+  'location',
+  'coord',
+  'coords',
+  'coordinate',
+  'coordinates',
+  'address',
+  'dob',
+  'birth',
+  'birthday',
+  'bday',
+  'email',
+  'phone',
+  'name',
+  'ssn',
+]);
+
+export function tokenizeKey(key: string): string[] {
+  return key
+    .replace(/([a-z0-9])([A-Z])/g, '$1_$2') // split camelCase boundaries
+    .toLowerCase()
+    .split(/[^a-z0-9]+/)
+    .filter(Boolean);
+}
+
+export function isSensitiveKey(key: string): boolean {
+  return tokenizeKey(key).some((token) => SENSITIVE_TOKENS.has(token));
+}
 
 export function isAllowedEvent(event: string): event is AllowedEvent {
   return (ALLOWED_EVENTS as readonly string[]).includes(event);
@@ -34,7 +82,7 @@ export function sanitizeProps(props?: Record<string, unknown>): Record<string, u
   if (!props) return {};
   const clean: Record<string, unknown> = {};
   for (const [k, v] of Object.entries(props)) {
-    if (BLOCKED_PROP_KEY.test(k)) continue;
+    if (isSensitiveKey(k)) continue;
     clean[k] = v;
   }
   return clean;

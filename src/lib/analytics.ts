@@ -5,7 +5,7 @@ import { requireEnv } from './env';
 
 export const ALLOWED_EVENTS = [
   'app_opened',
-  'onboarding_stage_completed',
+  'onboarding_step_completed',
   'onboarding_completed',
   'gym_selected',
   'checked_in',
@@ -21,8 +21,10 @@ export const ALLOWED_EVENTS = [
 
 export type AllowedEvent = (typeof ALLOWED_EVENTS)[number];
 
+// Separator-aware: blocks real sensitive keys (`total_steps`, `lat`, `email`,
+// `display_name`) without eating lookalikes (`platform`, `template`, `username`).
 const BLOCKED_PROP_KEY =
-  /step|calorie|kcal|health|lat|lng|lon|location|coord|address|dob|birth|email|phone|name/i;
+  /(^|[^a-z])(steps?|calorie|kcal|health|lat|lng|lon|location|coord|address|dob|birth|email|phone|name)([^a-z]|$)/i;
 
 export function isAllowedEvent(event: string): event is AllowedEvent {
   return (ALLOWED_EVENTS as readonly string[]).includes(event);
